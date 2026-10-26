@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Hugging Face cache
+huggingface/
+
+# Local model weights
+models/Qwen3-4B/
+model_weights/
+*.safetensors
+
+# Logs and generated results
+logs/
+results/
+
+# Environment / secrets
+.env
+*.key
+*.pem
+
+# IDE files
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
