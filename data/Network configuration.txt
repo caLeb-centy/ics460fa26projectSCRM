@@ -1,0 +1,29 @@
+Network configuration 
+
+Local subnet 10.0.0.0/24
+server subnet 10.0.1.0/24
+Admin Subnet  192.168.1.0/24
+firewall eth0 10.0.0.1 // Local host firewall interface
+Firewall eth1 192.168.1.1 // Admin host firewall interface
+Firewall eth2 10.0.1.1 // Server host firewall interface
+Admin workstation: 192.168.1.10
+DHCP client 10.0.0.10
+Web server 10.0.1.20
+SSH server 10.0.1.5
+Database/MySQL server 10.0.1.15
+oracle server 10.0.1.16
+Telnet server 10.0.1.55
+DHCP server 10.0.1.67
+Mail Server 10.0.1.25
+File/FTP server 10.0.1.40
+RDP server 10.0.1.50
+SNMP server 10.0.1.60
+TFTP server 10.0.1.70
+NFS server 10.0.1.80
+syslog server 10.0.1.90
+NetFlow collector 10.0.1.95
+SIP server 10.0.1.100
+DNS server 10.0.1.110
+Google DNS 8.8.8.8
+Cloudflare DNS 1.1.1.1
+internet 0.0.0.0/0
