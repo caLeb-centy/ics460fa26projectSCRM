@@ -1,0 +1,402 @@
+[
+    {
+        "rule_id": 1,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.0.1",
+        "protocol": "TCP",
+        "dst_port": 80,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 2,
+        "src_ip": "10.0.0.1",
+        "dst_ip": "10.0.0.10",
+        "protocol": "TCP",
+        "dst_port": 80,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 3,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.0.10",
+        "protocol": "TCP",
+        "dst_port": 443,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 4,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 80,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 5,
+        "src_ip": "10.0.1.1",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 443,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 6,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 443,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 7,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 443,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 8,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "192.168.1.1",
+        "protocol": "TCP",
+        "dst_port": 443,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 9,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.67",
+        "protocol": "UDP",
+        "dst_port": 67,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 10,
+        "src_ip": "10.0.1.67",
+        "dst_ip": "10.0.0.10",
+        "protocol": "UDP",
+        "dst_port": 68,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 11,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.110",
+        "protocol": "UDP",
+        "dst_port": 53,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 12,
+        "src_ip": "10.0.1.1",
+        "dst_ip": "8.8.8.8",
+        "protocol": "UDP",
+        "dst_port": 53,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 13,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "8.8.8.8",
+        "protocol": "UDP",
+        "dst_port": 53,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 14,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.0.1",
+        "protocol": "UDP",
+        "dst_port": 53,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 15,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "ICMP",
+        "dst_port": null,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 16,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "192.168.1.1",
+        "protocol": "ICMP",
+        "dst_port": null,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 17,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "ICMP",
+        "dst_port": null,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 18,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.5",
+        "protocol": "TCP",
+        "dst_port": 22,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 19,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "192.168.1.1",
+        "protocol": "TCP",
+        "dst_port": 22,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 20,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.5",
+        "protocol": "TCP",
+        "dst_port": 22,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 21,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.40",
+        "protocol": "TCP",
+        "dst_port": 21,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 22,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.40",
+        "protocol": "TCP",
+        "dst_port": 990,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 23,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 23,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 24,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.60",
+        "protocol": "UDP",
+        "dst_port": 161,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 25,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "UDP",
+        "dst_port": 161,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 26,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.50",
+        "protocol": "TCP",
+        "dst_port": 3389,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 27,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.50",
+        "protocol": "TCP",
+        "dst_port": 3389,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 28,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 25,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 29,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.25",
+        "protocol": "TCP",
+        "dst_port": 25,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 30,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.25",
+        "protocol": "TCP",
+        "dst_port": 465,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 31,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.25",
+        "protocol": "TCP",
+        "dst_port": 587,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 32,
+        "src_ip": "10.0.1.1",
+        "dst_ip": "10.0.1.25",
+        "protocol": "TCP",
+        "dst_port": 25,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 33,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "1.1.1.1",
+        "protocol": "UDP",
+        "dst_port": 53,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 34,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 143,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 35,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.25",
+        "protocol": "TCP",
+        "dst_port": 993,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 36,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.25",
+        "protocol": "TCP",
+        "dst_port": 110,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 37,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.25",
+        "protocol": "TCP",
+        "dst_port": 995,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 38,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.70",
+        "protocol": "UDP",
+        "dst_port": 69,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 39,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.80",
+        "protocol": "TCP",
+        "dst_port": 2049,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 40,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.15",
+        "protocol": "TCP",
+        "dst_port": 3306,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 41,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.16",
+        "protocol": "TCP",
+        "dst_port": 1521,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 42,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 443,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 43,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 80,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 44,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.0.1",
+        "protocol": "UDP",
+        "dst_port": 514,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 45,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.90",
+        "protocol": "TCP",
+        "dst_port": 514,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 46,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.90",
+        "protocol": "TCP",
+        "dst_port": 6514,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 47,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.95",
+        "protocol": "UDP",
+        "dst_port": 2055,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 48,
+        "src_ip": "192.168.1.10",
+        "dst_ip": "10.0.1.100",
+        "protocol": "TCP",
+        "dst_port": 5060,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 49,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.20",
+        "protocol": "TCP",
+        "dst_port": 5060,
+        "expected": "ALLOW"
+    },
+    {
+        "rule_id": 50,
+        "src_ip": "10.0.0.10",
+        "dst_ip": "10.0.1.100",
+        "protocol": "UDP",
+        "dst_port": 5060,
+        "expected": "ALLOW"
+    }
+]

@@ -1,0 +1,252 @@
+[
+    {
+        "id": 1,
+        "requirement": "Allow incoming TCP traffic from any source destined to firewall host on port 80",
+        "rule": "iptables -A INPUT -p TCP -s 0.0.0.0/0 --dport 80 -j ACCEPT"
+    },
+    {
+        "id": 2,
+        "requirement": "Allow the firewall host to send TCP traffic to hosts in subnet 10.0.0.0/24 on port 80",
+        "rule": "iptables -A OUTPUT -p TCP -d 10.0.0.0/24 --dport 80 -j ACCEPT"
+    },
+    {
+        "id": 3,
+        "requirement": "Allow TCP traffic from any source destined to subnet 10.0.0.0/24 on port 443",
+        "rule": "iptables -A FORWARD --proto TCP -s 0.0.0.0/0 -d 10.0.0.0/24 --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 4,
+        "requirement": "Allow TCP traffic destined to subnet 10.0.1.0/24 on port 80 from 192.168.1.10 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 192.168.1.10 -d 10.0.1.0/24 --dport 80 -j ACCEPT"
+    },
+    {
+        "id": 5,
+        "requirement": "Allow the firewall host to initiate HTTPS connections to web server 10.0.1.20 on TCP port 443",
+        "rule": "iptables -A OUTPUT -p tcp -d 10.0.1.20 --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 6,
+        "requirement": "Allow HTTPS traffic destined to subnet 10.0.1.0/24 on port 443 from admin subnet 192.168.1.0/24",
+        "rule": "iptables -A FORWARD -p TCP -s 192.168.1.0/24 -d 10.0.1.0/24 --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 7,
+        "requirement": "Allow web browsing traffic from local subnet 10.0.0.0/24 to any destination using TCP on port 443",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 8,
+        "requirement": "Allow incoming HTTPS traffic from admin subnet 192.168.1.0/24 to the firewall host on port 443",
+        "rule": "iptables -A INPUT -p TCP -s 192.168.1.0/24 --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 9,
+        "requirement": "Allow DHCP client requests from local subnet 10.0.0.0/24 to DHCP server 10.0.1.67 on UDP port 67",
+        "rule": "iptables -A FORWARD -p UDP -s 10.0.0.0/24 -d 10.0.1.67 --dport 67 -j ACCEPT"
+    },
+    {
+        "id": 10,
+        "requirement": "Allow DHCP replies from DHCP server 10.0.1.67 to DHCP client 10.0.0.10 on port 68",
+        "rule": "iptables --append FORWARD -p UDP -s 10.0.1.67 -d 10.0.0.10 --dport 68 -j ACCEPT"
+    },
+    {
+        "id": 11,
+        "requirement": "Allow DNS queries from local subnet 10.0.0.0/24  to DNS server 10.0.1.110  on port 53 and UDP protocol through firewall",
+        "rule": "iptables -A FORWARD -p UDP -s 10.0.0.0/24 -d 10.0.1.110 --dport 53 -j ACCEPT"
+    },
+    {
+        "id": 12,
+        "requirement": "Allow the firewall host to send DNS queries to Google DNS server 8.8.8.8 using UDP port 53",
+        "rule": "iptables -A OUTPUT -p udp -d 8.8.8.8 --dport 53 -j ACCEPT"
+    },
+    {
+        "id": 13,
+        "requirement": "Allow UDP traffic from any local host to IP address of 8.8.8.8 and port 53 through the firewall host",
+        "rule": "iptables -A FORWARD -p UDP -s 10.0.0.0/24 -d 8.8.8.8 --dport 53 -j ACCEPT"
+    },
+    {
+        "id": 14,
+        "requirement": "Allow incoming UDP DNS queries from local subnet 10.0.0.0/24 to firewall host 10.0.0.1 on port 53",
+        "rule": "iptables -A INPUT -p UDP -s 10.0.0.0/24 -d 10.0.0.1 --dport 53 -j ACCEPT"
+    },
+    {
+        "id": 15,
+        "requirement": "Allow ICMP traffic from all hosts in subnet 10.0.0.0/24 to any destination through the firewall",
+        "rule": "iptables -A FORWARD -p icmp -s 10.0.0.0/24 -d 0.0.0.0/0 -j ACCEPT"
+    },
+    {
+        "id": 16,
+        "requirement": "Allow incoming ICMP echo request from admin subnet 192.168.1.0/24 to firewall host",
+        "rule": "iptables -A INPUT -p icmp --icmp-type echo-request -s 192.168.1.0/24 -j ACCEPT"
+    },
+    {
+        "id": 17,
+        "requirement": "Allow forwarded ICMP traffic from admin subnet 192.168.1.0/24 to local 10.0.1.0/24 subnet",
+        "rule": "iptables -A FORWARD -p icmp -s 192.168.1.0/24 -d 10.0.1.0/24 -j ACCEPT"
+    },
+    {
+        "id": 18,
+        "requirement": "Permit SSH traffic from local subnet to 10.0.1.5 on TCP port 22 through firewall",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.5 --dport 22 -j ACCEPT"
+    },
+    {
+        "id": 19,
+        "requirement": "Allow incoming SSH connections from admin subnet 192.168.1.0/24 to the firewall host on TCP port 22",
+        "rule": "iptables -A INPUT -p tcp -s 192.168.1.0/24 --dport 22 -j ACCEPT"
+    },
+    {
+        "id": 20,
+        "requirement": "Allow forwarded TCP SSH traffic from 192.168.1.0/24 to SSH server 10.0.1.5 on port 22",
+        "rule": "iptables -A FORWARD -p TCP -s 192.168.1.0/24 -d 10.0.1.5 --dport 22 -j ACCEPT"
+    },
+    {
+        "id": 21,
+        "requirement": "Allow TCP traffic from local subnet 10.0.0.0/24 to file server 10.0.1.40 and port 21 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.40 --dport 21 -j ACCEPT"
+    },
+    {
+        "id": 22,
+        "requirement": "Allow forwarded FTPS traffic to file server 10.0.1.40 on TCP port 990",
+        "rule": "iptables -A FORWARD -p TCP -d 10.0.1.40 --dport 990 -j ACCEPT"
+    },
+    {
+        "id": 23,
+        "requirement": "Allow Telnet traffic from local subnet 10.0.0.0/24 to any destination on TCP port 23 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 0.0.0.0/0 --dport 23 -j ACCEPT"
+    },
+    {
+        "id": 24,
+        "requirement": "Allow SNMP traffic from local subnet 10.0.0.0/24 to SNMP server 10.0.1.60 on UDP port 161 through the firewall host",
+        "rule": "iptables -A FORWARD -p UDP -s 10.0.0.0/24 -d 10.0.1.60 --dport 161 -j ACCEPT"
+    },
+    {
+        "id": 25,
+        "requirement": "Allow forwarded SNMP traffic from admin subnet 192.168.1.0/24 to server subnet 10.0.1.0/24 on UDP port 161",
+        "rule": "iptables -A FORWARD -p UDP -s 192.168.1.0/24 -d 10.0.1.0/24  --dport 161 -j ACCEPT"
+    },
+    {
+        "id": 26,
+        "requirement": "Allow RDP traffic from local subnet 10.0.0.0/24 to RDP server 10.0.1.50 on TCP port 3389 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.50 --dport 3389 -j ACCEPT"
+    },
+    {
+        "id": 27,
+        "requirement": "Allow forwarded RDP traffic from 192.168.1.0/24 to 10.0.1.50 on TCP destination port 3389",
+        "rule": "iptables -A FORWARD -p TCP -s 192.168.1.0/24 -d 10.0.1.50 --dport 3389 -j ACCEPT"
+    },
+    {
+        "id": 28,
+        "requirement": "Allow SMTP traffic from local subnet 10.0.0.0/24 to any destination 0.0.0.0/0 on TCP port 25 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 0.0.0.0/0 --dport 25 -j ACCEPT"
+    },
+    {
+        "id": 29,
+        "requirement": "Allow SMTP traffic from any source to Mail Server 10.0.1.25 on TCP port 25 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 0.0.0.0/0 -d 10.0.1.25 --dport 25 -j ACCEPT"
+    },
+    {
+        "id": 30,
+        "requirement": "Allow forwarded SMTPS traffic from any source to Mail Server on TCP port 465",
+        "rule": "iptables -A FORWARD -p TCP -d 10.0.1.25 --dport 465 -j ACCEPT"
+    },
+    {
+        "id": 31,
+        "requirement": "Allow SMTP submission traffic from local subnet 10.0.0.0/24 to Mail server using TCP and destination port 587 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.25 --dport 587 -j ACCEPT"
+    },
+    {
+        "id": 32,
+        "requirement": "Allow the firewall host to send SMTP traffic to mail server 10.0.1.25 on TCP port 25",
+        "rule": "iptables -A OUTPUT -p TCP -d 10.0.1.25 --dport 25 -j ACCEPT"
+    },
+    {
+        "id": 33,
+        "requirement": "Allow DNS queries from local subnet 10.0.0.0/24 to Cloudflare DNS Server 1.1.1.1 using UDP port 53",
+        "rule": "iptables -A FORWARD -p UDP -s 10.0.0.0/24 -d 1.1.1.1 --dport 53 -j ACCEPT"
+    },
+    {
+        "id": 34,
+        "requirement": "Allow IMAP traffic from local subnet to any destination on TCP port 143 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 0.0.0.0/0 --dport 143 -j ACCEPT"
+    },
+    {
+        "id": 35,
+        "requirement": "Allow forwarded IMAPS traffic from local subnet 10.0.0.0/24 to Mail server 10.0.1.25 using TCP on port 993",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.25 --dport 993 -j ACCEPT"
+    },
+    {
+        "id": 36,
+        "requirement": "Allow forwarded POP3 TCP traffic from local subnet 10.0.0.0/24 to Mail server 10.0.1.25 on TCP port 110",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.25 --dport 110 -j ACCEPT"
+    },
+    {
+        "id": 37,
+        "requirement": "Allow forwarded POP3S TCP traffic from local subnet 10.0.0.0/24 to Mail server 10.0.1.25 on port 995",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.25 --dport 995 -j ACCEPT"
+    },
+    {
+        "id": 38,
+        "requirement": "Allow forwarded TFTP traffic from local subnet 10.0.0.0/24 to TFTP server 10.0.1.70 on UDP port 69",
+        "rule": "iptables -A FORWARD -p UDP -s 10.0.0.0/24 -d 10.0.1.70 --dport 69 -j ACCEPT"
+    },
+    {
+        "id": 39,
+        "requirement": "Allow forwarded NFSv4 traffic from local subnet 10.0.0.0/24 to NFS server 10.0.1.80 on TCP port 2049",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.80 --dport 2049 -j ACCEPT"
+    },
+    {
+        "id": 40,
+        "requirement": "Allow TCP traffic from local subnet 10.0.0.0/24 to MySQL server 10.0.1.15 on port 3306 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.15 --dport 3306 -j ACCEPT"
+    },
+    {
+        "id": 41,
+        "requirement": "Allow Oracle database traffic from local subnet 10.0.0.0/24 to oracle server 10.0.1.16 on TCP port 1521 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.16 --dport 1521 -j ACCEPT"
+    },
+    {
+        "id": 42,
+        "requirement": "Allow WebSocket Secure traffic from any source to web server 10.0.1.20 on TCP port 443 through firewall",
+        "rule": "iptables -A FORWARD -p TCP -s 0.0.0.0/0 -d 10.0.1.20 --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 43,
+        "requirement": "Allow forwarded WebSocket traffic from local subnet to web server 10.0.1.20 on TCP port 80",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.20 --dport 80 -j ACCEPT"
+    },
+    {
+        "id": 44,
+        "requirement": "Allow incoming syslog traffic from local subnet to firewall host on UDP port 514",
+        "rule": "iptables -A INPUT -p UDP -s 10.0.0.0/24 --dport 514 -j ACCEPT"
+    },
+    {
+        "id": 45,
+        "requirement": "Allow forwarded syslog traffic from local subnet to syslog server 10.0.1.90 on TCP port 514",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.90 --dport 514 -j ACCEPT"
+    },
+    {
+        "id": 46,
+        "requirement": "Allow forwarded syslog over TLS traffic from local subnet to syslog server 10.0.1.90 on TCP port 6514",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 10.0.1.90 --dport 6514 -j ACCEPT"
+    },
+    {
+        "id": 47,
+        "requirement": "Allow NetFlow traffic from any source to NetFlow collector 10.0.1.95 on UDP port 2055 through firewall host",
+        "rule": "iptables -A FORWARD -p UDP -s 0.0.0.0/0 -d 10.0.1.95 --dport 2055 -j ACCEPT"
+    },
+    {
+        "id": 48,
+        "requirement": "Allow SIP traffic from any source to SIP server 10.0.1.100 on TCP port 5060 through the firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 0.0.0.0/0 -d 10.0.1.100 --dport 5060 -j ACCEPT"
+    },
+    {
+        "id": 49,
+        "requirement": "Allow SIP traffic from local subnet 10.0.0.0/24 to any destination 0.0.0.0/0 on TCP port 5060 through firewall host",
+        "rule": "iptables -A FORWARD -p TCP -s 10.0.0.0/24 -d 0.0.0.0/0 --dport 5060 -j ACCEPT"
+    },
+    {
+        "id": 50,
+        "requirement": "Allow forwarded SIP traffic from local subnet 10.0.0.0/24 to SIP server 10.0.1.100 using UDP on port 5060",
+        "rule": "iptables -A FORWARD -p UDP -s 10.0.0.0/24 -d 10.0.1.100 --dport 5060 -j ACCEPT"
+    }
+]

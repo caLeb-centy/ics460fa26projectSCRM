@@ -1,0 +1,202 @@
+[
+    {
+        "id": 1,
+        "requirement": "Allow incoming HTTP traffic using TCP port 80",
+        "rule": "iptables -A INPUT -p TCP --dport 80 -j ACCEPT"
+    },
+    {
+        "id": 2,
+        "requirement": "Allow incoming HTTPS TCP traffic on port 443",
+        "rule": "iptables -A INPUT -p TCP --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 3,
+        "requirement": "Allow incoming DHCP server traffic using UDP on port 67",
+        "rule": "iptables -A INPUT -p UDP --dport 67 -j ACCEPT"
+    },
+    {
+        "id": 4,
+        "requirement": "Allow incoming DHCP client traffic on UDP port 68",
+        "rule": "iptables -A INPUT -p UDP --dport 68 -j ACCEPT"
+    },
+    {
+        "id": 5,
+        "requirement": "Allow outgoing DNS queries using UDP destination port 53",
+        "rule": "iptables -A OUTPUT -p UDP --dport 53 -j ACCEPT"
+    },
+    {
+        "id": 6,
+        "requirement": "Allow incoming ICMP traffic",
+        "rule": "iptables -A INPUT -p icmp -j ACCEPT"
+    },
+    {
+        "id": 7,
+        "requirement": "Allow incoming SSH TCP traffic on port 22",
+        "rule": "iptables -A INPUT -p TCP --dport 22 -j ACCEPT"
+    },
+    {
+        "id": 8,
+        "requirement": "Allow incoming FTP traffic using TCP port 21",
+        "rule": "iptables -A INPUT -p TCP --dport 21 -j ACCEPT"
+    },
+    {
+        "id": 9,
+        "requirement": "Allow incoming implicit FTPS on TCP port 990",
+        "rule": "iptables -A INPUT -p TCP --dport 990 -j ACCEPT"
+    },
+    {
+        "id": 10,
+        "requirement": "Allow outgoing SNMP traffic on UDP port 161",
+        "rule": "iptables -A OUTPUT -p UDP --dport 161 -j ACCEPT"
+    },
+    {
+        "id": 11,
+        "requirement": "Allow forwarded RDP traffic using UDP on port 3389",
+        "rule": "iptables -A FORWARD -p UDP --dport 3389 -j ACCEPT"
+    },
+    {
+        "id": 12,
+        "requirement": "Allow forwarded RDP on TCP port 3389",
+        "rule": "iptables -A FORWARD -p TCP --dport 3389 -j ACCEPT"
+    },
+    {
+        "id": 13,
+        "requirement": "Allow outgoing SMTP traffic on TCP port 25",
+        "rule": "iptables -A OUTPUT -p TCP --dport 25 -j ACCEPT"
+    },
+    {
+        "id": 14,
+        "requirement": "Allow outgoing SMTPS on TCP port 465",
+        "rule": "iptables -A OUTPUT -p TCP --dport 465 -j ACCEPT"
+    },
+    {
+        "id": 15,
+        "requirement": "Allow outgoing SMTP submission on TCP port 587",
+        "rule": "iptables -A OUTPUT -p TCP --dport 587 -j ACCEPT"
+    },
+    {
+        "id": 16,
+        "requirement": "Allow outgoing IMAP on TCP port 143",
+        "rule": "iptables -A OUTPUT -p TCP --dport 143 -j ACCEPT"
+    },
+    {
+        "id": 17,
+        "requirement": "Allow outgoing IMAPS on TCP port 993",
+        "rule": "iptables -A OUTPUT -p TCP --dport 993 -j ACCEPT"
+    },
+    {
+        "id": 18,
+        "requirement": "Allow outgoing POP3 on TCP port 110",
+        "rule": "iptables -A OUTPUT -p TCP --dport 110 -j ACCEPT"
+    },
+    {
+        "id": 19,
+        "requirement": "Allow outgoing POP3S traffic using TCP on port 995",
+        "rule": "iptables -A OUTPUT -p TCP --dport 995 -j ACCEPT"
+    },
+    {
+        "id": 20,
+        "requirement": "Allow forwarded TFTP traffic using UDP on port 69",
+        "rule": "iptables -A FORWARD -p UDP --dport 69 -j ACCEPT"
+    },
+    {
+        "id": 21,
+        "requirement": "Allow forwarded NFSv4 traffic using TCP on port 2049",
+        "rule": "iptables -A FORWARD -p TCP --dport 2049 -j ACCEPT"
+    },
+    {
+        "id": 22,
+        "requirement": "Allow outgoing MySQL traffic using TCP on port 3306",
+        "rule": "iptables -A OUTPUT -p TCP --dport 3306 -j ACCEPT"
+    },
+    {
+        "id": 23,
+        "requirement": "Allow outgoing Oracle database traffic using TCP on port 1521",
+        "rule": "iptables -A OUTPUT -p TCP --dport 1521 -j ACCEPT"
+    },
+    {
+        "id": 24,
+        "requirement": "Allow forwarded WebSocket Secure traffic using TCP on port 443",
+        "rule": "iptables -A FORWARD -p TCP --dport 443 -j ACCEPT"
+    },
+    {
+        "id": 25,
+        "requirement": "Allow forwarded WebSocket traffic using TCP on port 80",
+        "rule": "iptables -A FORWARD -p TCP --dport 80 -j ACCEPT"
+    },
+    {
+        "id": 26,
+        "requirement": "Block incoming Telnet using TCP on port 23",
+        "rule": "iptables -A INPUT -p TCP --dport 23 -j DROP"
+    },
+    {
+        "id": 27,
+        "requirement": "Block incoming syslog UDP traffic on port 514",
+        "rule": "iptables -A INPUT -p UDP --dport 514 -j DROP"
+    },
+    {
+        "id": 28,
+        "requirement": "Block incoming syslog TCP traffic on port 514",
+        "rule": "iptables -A INPUT -p TCP --dport 514 -j DROP"
+    },
+    {
+        "id": 29,
+        "requirement": "Block incoming syslog over TLS using TCP port 6514",
+        "rule": "iptables -A INPUT -p TCP --dport 6514 -j DROP"
+    },
+    {
+        "id": 30,
+        "requirement": "Block incoming NetFlow traffic using UDP on port 2055",
+        "rule": "iptables -A INPUT -p UDP --dport 2055 -j DROP"
+    },
+    {
+        "id": 31,
+        "requirement": "Block incoming SIP traffic on TCP port 5060",
+        "rule": "iptables -A INPUT -p TCP --dport 5060 -j DROP"
+    },
+    {
+        "id": 32,
+        "requirement": "Block incoming SIP traffic using UDP on port 5060",
+        "rule": "iptables -A INPUT -p UDP --dport 5060 -j DROP"
+    },
+    {
+        "id": 33,
+        "requirement": "Block incoming RTP traffic using UDP on port 10000",
+        "rule": "iptables -A INPUT -p UDP --dport 10000 -j DROP"
+    },
+    {
+        "id": 34,
+        "requirement": "Block incoming NTP traffic using UDP destination port 123",
+        "rule": "iptables -A INPUT -p UDP --dport 123 -j DROP"
+    },
+    {
+        "id": 35,
+        "requirement": "Block incoming LDAP traffic using TCP destination port 389",
+        "rule": "iptables -A INPUT -p TCP --dport 389 -j DROP"
+    },
+    {
+        "id": 36,
+        "requirement": "Reject incoming LDAPS traffic using TCP destination port 636",
+        "rule": "iptables -A INPUT -p TCP --dport 636 -j REJECT"
+    },
+    {
+        "id": 37,
+        "requirement": "Reject incoming SMB file-sharing traffic using TCP destination port 445",
+        "rule": "iptables -A INPUT -p TCP --dport 445 -j REJECT"
+    },
+    {
+        "id": 38,
+        "requirement": "Reject incoming PostgreSQL database traffic using TCP destination port 5432",
+        "rule": "iptables -A INPUT -p TCP --dport 5432 -j REJECT"
+    },
+    {
+        "id": 39,
+        "requirement": "Reject incoming Redis database traffic using TCP destination port 6379",
+        "rule": "iptables -A INPUT -p TCP --dport 6379 -j REJECT"
+    },
+    {
+        "id": 40,
+        "requirement": "Reject incoming MQTT traffic using TCP destination port 1883",
+        "rule": "iptables -A INPUT -p TCP --dport 1883 -j REJECT"
+    }
+]
