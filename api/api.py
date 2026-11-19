@@ -1,20 +1,33 @@
-from fastapi import FastAPI
+from enum import Enum
+
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from pybatfish.client.session import Session
 
-from pipeline.main import process_request
-from schemas.flow_expectation import FlowExpectation
+from batch.batch_test import run_batch
+from pipeline.main import process_prompt
 
-app = FastAPI(title="firewall LLM API", version= "1.0")
+
+app = FastAPI(
+    title="Firewall LLM API",
+    version="1.0"
+)
+
+
+class DatasetName(str, Enum):
+    traffic_allow = "traffic_allow"
+    traffic_deny = "traffic_deny"
+    service_port = "service_port"
+    host_subnet = "host_subnet"
+    stateful_inspection = "stateful_inspection"
+    nat = "nat"
+    logging = "logging"
+    ddos_rate_limiting = "ddos_rate_limiting"
+
 
 class FirewallRequest(BaseModel):
     request: str
-    src_ip: str
-    dst_ip: str
-    protocol: str
-    dst_port: int
-    expected: str
 
 
 bf = Session(host="localhost")
@@ -23,37 +36,49 @@ bf.set_network("firewall-llm")
 
 @app.get("/")
 def root():
-    return{
+    return {
         "status": "running",
         "service": "Firewall LLM API"
     }
 
+
 @app.post("/generate")
 def generate_firewall(data: FirewallRequest):
-    expected_flow = FlowExpectation(
-        src_ip=data.src_ip,
-        dst_ip=data.dst_ip,
-        protocol=data.protocol,
-        dst_port=data.dst_port,
-        expected=data.expected
+    config, job_id = process_prompt(
+        prompt=data.request,
+        bf=bf,
     )
-
-    config = process_request(
-        data.request,
-        bf,
-        expected_flow
-    )
-
 
     if config is None:
         return {
-            "status:": "failed",
-            "request": data.request, 
+            "status": "failed",
+            "job_id": job_id,
+            "request": data.request,
             "config": None
         }
 
-    return{
+    return {
         "status": "passed",
+        "job_id": job_id,
         "request": data.request,
         "config": config
+    }
+
+
+@app.post("/batch")
+def generate_batch(dataset: DatasetName):
+    try:
+        summary = run_batch(
+            dataset_name=dataset.value,
+            bf=bf,
+        )
+    except FileNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        )
+
+    return {
+        "status": "completed",
+        **summary,
     }

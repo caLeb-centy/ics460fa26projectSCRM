@@ -5,15 +5,58 @@
 # configures the configuration version (we support older styles for
 # backwards compatibility). Please don't change it unless you know what
 # you're doing.
+
+WORKERS = {
+  "firewall-worker-1" => {
+    ip: "192.168.56.11"
+  },
+
+  "firewall-worker-2" => {
+    ip: "192.168.56.12"
+  },
+
+  "firewall-worker-3" => {
+    ip: "192.168.56.13"
+  },
+
+  "firewall-worker-4" => {
+    ip: "192.168.56.14"
+  }
+}
+
 Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.box_version = "202510.26.0"
+
+  WORKERS.each do |name, settings|
+    config.vm.define name do |worker|
+
+      worker.vm.hostname = name
+
+      worker.vm.network "private_network",
+        ip: settings[:ip]
+
+      worker.vm.provider "virtualbox" do |vb|
+        vb.memory = 1536
+        vb.cpus = 1
+      end
+
+      worker.vm.provision "shell",
+        name: "install-firewall-tools",
+        path: "install-dependencies.sh"
+    end
+  end
+end
+
+
+  
   # The most common configuration options are documented and commented below.
   # For a complete reference, please see the online documentation at
   # https://docs.vagrantup.com.
 
   # Every Vagrant development environment requires a box. You can search for
   # boxes at https://vagrantcloud.com/search.
-  config.vm.box = "bento/ubuntu-24.04"
-  config.vm.box_version = "202510.26.0"
+
 
   # Disable automatic box update checking. If you disable this, then
   # boxes will only be checked for updates when the user runs
@@ -75,4 +118,4 @@ Vagrant.configure("2") do |config|
   #   apt-get update
   #   apt-get install -y apache2
   # SHELL
-end
+

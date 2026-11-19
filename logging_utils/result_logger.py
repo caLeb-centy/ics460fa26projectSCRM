@@ -1,46 +1,84 @@
-import json 
+import json
 from pathlib import Path
 from datetime import datetime
-import uuid
 
-RESULTS_DIR = Path("/mnt/ai-ssd/firewall-llm/results")
-RESULTS_FILE = RESULTS_DIR / "qwen3_results.jsonl"
+
+RESULTS_DIR = Path(
+    "/mnt/ai-ssd/firewall-llm/results"
+)
+
 
 def log_result(
-        request,
-        final_config,
-        attempts,
-        final_status,
-        syntax_pass,
-        batfish_pass,
-        attempt_history,
-        test_case_id=None,
-        category = None,
-        expected_flows = None,
-        duration_seconds=None,
-        error = None
+    job_id,
+    prompt,
+    final_config,
+    attempts,
+    final_status,
+    syntax_pass,
+    batfish_pass,
+    attempt_history,
+    reference_used=False,
+    reference_rule=None,
+    test_case_id=None,
+    category=None,
+    duration_seconds=None,
+    worker=None,
+    vm_pass=None,
+    vm_returncode=None,
+    error=None,
 ):
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    RESULTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     result = {
-        "test_id": str(uuid.uuid4()),
+        "job_id": job_id,
         "test_case_id": test_case_id,
         "category": category,
         "timestamp": datetime.now().isoformat(),
         "model": "Qwen3-4B",
-        "request": request,
-        "expected_flows": expected_flows,
+        "prompt": prompt,
+        "reference_rule": reference_rule,
+        "reference_used": reference_used,
         "final_config": final_config,
         "attempts": attempts,
         "syntax_pass": syntax_pass,
         "batfish_pass": batfish_pass,
+        "vm_pass": vm_pass,
+        "vm_returncode": vm_returncode,
+        "worker": worker,
         "final_status": final_status,
         "attempt_history": attempt_history,
         "duration_seconds": duration_seconds,
-        "error": error
+        "error": error,
     }
 
-    with open(RESULTS_FILE, "a") as file:
-        file.write(json.dumps(result) + "\n")
+    if category:
+        category_dir = RESULTS_DIR / category
+
+        category_dir.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        results_file = (
+            category_dir
+            / "results.jsonl"
+        )
+    else:
+        results_file = (
+            RESULTS_DIR
+            / "qwen3_results.jsonl"
+        )
+
+    with open(
+        results_file,
+        "a"
+    ) as file:
+        file.write(
+            json.dumps(result)
+            + "\n"
+        )
 
     return result

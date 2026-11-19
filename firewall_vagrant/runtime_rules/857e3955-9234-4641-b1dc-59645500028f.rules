@@ -1,0 +1,8 @@
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+-A INPUT -i eth0 -j ACCEPT
+-A OUTPUT -o eth0 -j ACCEPT
+-A INPUT -p tcp -d 10.0.1.0/24 --dport 80 -s 192.168.1.10 -j ACCEPT
+COMMIT
