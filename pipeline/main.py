@@ -12,6 +12,7 @@ import time
 from logging_utils.result_logger import log_result
 from pybatfish.client.session import Session
 
+from validators.runtime_validator import validate_runtime
 
 MAX_ATTEMPTS = 3
 
@@ -76,6 +77,7 @@ def process_prompt(
     category=None,
     reference_rule=None,
 ):
+
     job_id = str(uuid.uuid4())
 
     start_time = time.perf_counter()
@@ -88,6 +90,7 @@ def process_prompt(
     syntax_pass = False
     batfish_pass = False
     vm_pass = False
+    runtime_pass = None
     vm_returncode = None
     worker = None
 
@@ -96,7 +99,10 @@ def process_prompt(
     while error_count < MAX_ATTEMPTS:
         print(f"\nAttempt {error_count + 1}")
 
+        syntax_pass = False
+        batfish_pass = False
         vm_pass = False
+        runtime_pass = None
         vm_returncode = None
         worker = None
 
@@ -106,6 +112,8 @@ def process_prompt(
             "syntax_pass": False,
             "batfish_pass": False,
             "vm_pass": False,
+            "runtime_pass": None,
+            "runtime_error": None,
             "vm_returncode": None,
             "worker": None,
             "feedback": None,
@@ -183,6 +191,60 @@ def process_prompt(
             error_count += 1
             continue
 
+        if reference_rule is not None and category in (
+            "service_port",
+            "traffic_allow",
+        ):
+
+            print("\nStarting Nping runtime validation.")
+
+            try:
+                runtime_pass = validate_runtime(
+                    category,
+                    reference_rule,
+                    firewall_config.strip(),
+                )
+
+            except Exception as error:
+                runtime_pass = None
+
+                attempt_data["runtime_error"] = str(error)
+                attempt_data["runtime_pass"] = None
+
+                feedback = f"Runtime validation error: {error}"
+
+                attempt_data["feedback"] = feedback
+                attempt_history.append(attempt_data)
+
+                print(feedback)
+                break
+
+            attempt_data["runtime_pass"] = runtime_pass
+
+            if not runtime_pass:
+
+                print("\nNping runtime validation failed.")
+
+                feedback = (
+                    "The previous firewall rule failed "
+                    "runtime differential validation. "
+                    "Review the original requirement and "
+                    "correct the traffic direction, protocol, "
+                    "ports, source address, destination address, "
+                    "and firewall action as applicable."
+                )
+
+                attempt_data["feedback"] = feedback
+                attempt_history.append(attempt_data)
+
+                error_count += 1
+                continue
+
+            print("\nNping runtime validation passed.")
+
+        else:
+            print("\nNping runtime validation skipped.")
+
         print(
             "\nFirewall passed all current "
             "validation stages."
@@ -218,18 +280,20 @@ def process_prompt(
             duration_seconds=duration,
             worker=worker,
             vm_pass=vm_pass,
+            runtime_pass=runtime_pass,
             vm_returncode=vm_returncode,
         )
 
         return firewall_config, job_id
 
-    print("\nMaximum attempts reached.")
-    print("Firewall generation failed.")
-
+    if error_count >= MAX_ATTEMPTS:
+        print("\nMaximum attempts reached.")
+        print("Firewall generation failed.")
+    else:
+        print("\nValidation terminated due to a runtime error.")
     reference_config = None
 
-    # Reference is ONLY used after all 3 normal attempts fail.
-    if reference_rule is not None:
+    if reference_rule is not None and error_count >= MAX_ATTEMPTS:
         print(
             "\nGenerating one final response "
             "using the reference rule."
@@ -297,8 +361,16 @@ def process_prompt(
         job_id=job_id,
         prompt=prompt,
         final_config=None,
-        attempts=MAX_ATTEMPTS,
-        final_status="FAIL",
+        attempts=len([
+            attempt for attempt in attempt_history
+            if "attempt" in attempt
+        ]),
+        final_status=(
+            "ERROR"
+            if attempt_history
+            and any(a.get("runtime_error") for a in attempt_history)
+            else "FAIL"
+        ),
         syntax_pass=syntax_pass,
         batfish_pass=batfish_pass,
         attempt_history=attempt_history,
@@ -308,6 +380,7 @@ def process_prompt(
         reference_rule=reference_rule,
         worker=worker,
         vm_pass=vm_pass,
+        runtime_pass=runtime_pass,
         vm_returncode=vm_returncode,
         error=feedback,
     )

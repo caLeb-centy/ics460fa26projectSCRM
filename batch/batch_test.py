@@ -25,7 +25,7 @@ def load_test_cases(path):
 
 
 def run_batch(dataset_name, bf):
-    dataset_name = dataset_name.strip().lower()
+    dataset_name = dataset_name.strip()
 
     if not dataset_name.endswith(".jsonl"):
         dataset_name += ".jsonl"

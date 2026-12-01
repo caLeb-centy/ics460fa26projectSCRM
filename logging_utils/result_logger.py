@@ -26,6 +26,7 @@ def log_result(
     vm_pass=None,
     vm_returncode=None,
     error=None,
+    runtime_pass=None,
 ):
     RESULTS_DIR.mkdir(
         parents=True,
@@ -46,6 +47,7 @@ def log_result(
         "syntax_pass": syntax_pass,
         "batfish_pass": batfish_pass,
         "vm_pass": vm_pass,
+        "runtime_pass": runtime_pass,
         "vm_returncode": vm_returncode,
         "worker": worker,
         "final_status": final_status,
