@@ -2,9 +2,5 @@
 :INPUT ACCEPT [0:0]
 :FORWARD ACCEPT [0:0]
 :OUTPUT ACCEPT [0:0]
--P INPUT DROP
--P FORWARD DROP
--P OUTPUT DROP
--A INPUT -p tcp --dport 22 -s 10.0.0.10 -d 10.0.0.20 -j ACCEPT
--A INPUT -p tcp --dport 22 -j DROP
+-A INPUT -s 10.0.0.10 -d 10.0.0.20 -p tcp --dport 22 -j DROP
 COMMIT

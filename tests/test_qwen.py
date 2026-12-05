@@ -37,13 +37,11 @@ messages = [
     },
     {
         "role": "user",
-        "content": "Allow SSH from 10.0.0.10 to 10.0.0.20"
+        "content": "Allow the firewall host to initiate HTTPS connections to web server 10.0.1.20 on TCP port 443"
     }
 ]
 
-
-text = tokenizer.apply_chat_template(
-    messages,
+text = tokenizer.apply_chat_template(    messages,
     tokenize=False,
     add_generation_prompt=True,
     enable_thinking=False,

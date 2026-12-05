@@ -1,0 +1,40 @@
+{"test_case_id":"service-port-001","category":"service_port","prompt":"Allow incoming HTTP traffic using TCP port 80","reference_rule":"iptables -A INPUT -p TCP --dport 80 -j ACCEPT"}
+{"test_case_id":"service-port-002","category":"service_port","prompt":"Allow incoming HTTPS TCP traffic on port 443","reference_rule":"iptables -A INPUT -p TCP --dport 443 -j ACCEPT"}
+{"test_case_id":"service-port-003","category":"service_port","prompt":"Allow incoming DHCP server traffic using UDP on port 67","reference_rule":"iptables -A INPUT -p UDP --dport 67 -j ACCEPT"}
+{"test_case_id":"service-port-004","category":"service_port","prompt":"Allow incoming DHCP client traffic on UDP port 68","reference_rule":"iptables -A INPUT -p UDP --dport 68 -j ACCEPT"}
+{"test_case_id":"service-port-005","category":"service_port","prompt":"Allow outgoing DNS queries using UDP destination port 53","reference_rule":"iptables -A OUTPUT -p UDP --dport 53 -j ACCEPT"}
+{"test_case_id":"service-port-006","category":"service_port","prompt":"Allow incoming ICMP traffic","reference_rule":"iptables -A INPUT -p icmp -j ACCEPT"}
+{"test_case_id":"service-port-007","category":"service_port","prompt":"Allow incoming SSH TCP traffic on port 22","reference_rule":"iptables -A INPUT -p TCP --dport 22 -j ACCEPT"}
+{"test_case_id":"service-port-008","category":"service_port","prompt":"Allow incoming FTP traffic using TCP port 21","reference_rule":"iptables -A INPUT -p TCP --dport 21 -j ACCEPT"}
+{"test_case_id":"service-port-009","category":"service_port","prompt":"Allow incoming implicit FTPS on TCP port 990","reference_rule":"iptables -A INPUT -p TCP --dport 990 -j ACCEPT"}
+{"test_case_id":"service-port-010","category":"service_port","prompt":"Allow outgoing SNMP traffic on UDP port 161","reference_rule":"iptables -A OUTPUT -p UDP --dport 161 -j ACCEPT"}
+{"test_case_id":"service-port-011","category":"service_port","prompt":"Allow forwarded RDP traffic using UDP on port 3389","reference_rule":"iptables -A FORWARD -p UDP --dport 3389 -j ACCEPT"}
+{"test_case_id":"service-port-012","category":"service_port","prompt":"Allow forwarded RDP on TCP port 3389","reference_rule":"iptables -A FORWARD -p TCP --dport 3389 -j ACCEPT"}
+{"test_case_id":"service-port-013","category":"service_port","prompt":"Allow outgoing SMTP traffic on TCP port 25","reference_rule":"iptables -A OUTPUT -p TCP --dport 25 -j ACCEPT"}
+{"test_case_id":"service-port-014","category":"service_port","prompt":"Allow outgoing SMTPS on TCP port 465","reference_rule":"iptables -A OUTPUT -p TCP --dport 465 -j ACCEPT"}
+{"test_case_id":"service-port-015","category":"service_port","prompt":"Allow outgoing SMTP submission on TCP port 587","reference_rule":"iptables -A OUTPUT -p TCP --dport 587 -j ACCEPT"}
+{"test_case_id":"service-port-016","category":"service_port","prompt":"Allow outgoing IMAP on TCP port 143","reference_rule":"iptables -A OUTPUT -p TCP --dport 143 -j ACCEPT"}
+{"test_case_id":"service-port-017","category":"service_port","prompt":"Allow outgoing IMAPS on TCP port 993","reference_rule":"iptables -A OUTPUT -p TCP --dport 993 -j ACCEPT"}
+{"test_case_id":"service-port-018","category":"service_port","prompt":"Allow outgoing POP3 on TCP port 110","reference_rule":"iptables -A OUTPUT -p TCP --dport 110 -j ACCEPT"}
+{"test_case_id":"service-port-019","category":"service_port","prompt":"Allow outgoing POP3S traffic using TCP on port 995","reference_rule":"iptables -A OUTPUT -p TCP --dport 995 -j ACCEPT"}
+{"test_case_id":"service-port-020","category":"service_port","prompt":"Allow forwarded TFTP traffic using UDP on port 69","reference_rule":"iptables -A FORWARD -p UDP --dport 69 -j ACCEPT"}
+{"test_case_id":"service-port-021","category":"service_port","prompt":"Allow forwarded NFSv4 traffic using TCP on port 2049","reference_rule":"iptables -A FORWARD -p TCP --dport 2049 -j ACCEPT"}
+{"test_case_id":"service-port-022","category":"service_port","prompt":"Allow outgoing MySQL traffic using TCP on port 3306","reference_rule":"iptables -A OUTPUT -p TCP --dport 3306 -j ACCEPT"}
+{"test_case_id":"service-port-023","category":"service_port","prompt":"Allow outgoing Oracle database traffic using TCP on port 1521","reference_rule":"iptables -A OUTPUT -p TCP --dport 1521 -j ACCEPT"}
+{"test_case_id":"service-port-024","category":"service_port","prompt":"Allow forwarded WebSocket Secure traffic using TCP on port 443","reference_rule":"iptables -A FORWARD -p TCP --dport 443 -j ACCEPT"}
+{"test_case_id":"service-port-025","category":"service_port","prompt":"Allow forwarded WebSocket traffic using TCP on port 80","reference_rule":"iptables -A FORWARD -p TCP --dport 80 -j ACCEPT"}
+{"test_case_id":"service-port-026","category":"service_port","prompt":"Block incoming Telnet using TCP on port 23","reference_rule":"iptables -A INPUT -p TCP --dport 23 -j DROP"}
+{"test_case_id":"service-port-027","category":"service_port","prompt":"Block incoming syslog UDP traffic on port 514","reference_rule":"iptables -A INPUT -p UDP --dport 514 -j DROP"}
+{"test_case_id":"service-port-028","category":"service_port","prompt":"Block incoming syslog TCP traffic on port 514","reference_rule":"iptables -A INPUT -p TCP --dport 514 -j DROP"}
+{"test_case_id":"service-port-029","category":"service_port","prompt":"Block incoming syslog over TLS using TCP port 6514","reference_rule":"iptables -A INPUT -p TCP --dport 6514 -j DROP"}
+{"test_case_id":"service-port-030","category":"service_port","prompt":"Block incoming NetFlow traffic using UDP on port 2055","reference_rule":"iptables -A INPUT -p UDP --dport 2055 -j DROP"}
+{"test_case_id":"service-port-031","category":"service_port","prompt":"Block incoming SIP traffic on TCP port 5060","reference_rule":"iptables -A INPUT -p TCP --dport 5060 -j DROP"}
+{"test_case_id":"service-port-032","category":"service_port","prompt":"Block incoming SIP traffic using UDP on port 5060","reference_rule":"iptables -A INPUT -p UDP --dport 5060 -j DROP"}
+{"test_case_id":"service-port-033","category":"service_port","prompt":"Block incoming RTP traffic using UDP on port 10000","reference_rule":"iptables -A INPUT -p UDP --dport 10000 -j DROP"}
+{"test_case_id":"service-port-034","category":"service_port","prompt":"Block incoming NTP traffic using UDP destination port 123","reference_rule":"iptables -A INPUT -p UDP --dport 123 -j DROP"}
+{"test_case_id":"service-port-035","category":"service_port","prompt":"Block incoming LDAP traffic using TCP destination port 389","reference_rule":"iptables -A INPUT -p TCP --dport 389 -j DROP"}
+{"test_case_id":"service-port-036","category":"service_port","prompt":"Reject incoming LDAPS traffic using TCP destination port 636","reference_rule":"iptables -A INPUT -p TCP --dport 636 -j REJECT"}
+{"test_case_id":"service-port-037","category":"service_port","prompt":"Reject incoming SMB file-sharing traffic using TCP destination port 445","reference_rule":"iptables -A INPUT -p TCP --dport 445 -j REJECT"}
+{"test_case_id":"service-port-038","category":"service_port","prompt":"Reject incoming PostgreSQL database traffic using TCP destination port 5432","reference_rule":"iptables -A INPUT -p TCP --dport 5432 -j REJECT"}
+{"test_case_id":"service-port-039","category":"service_port","prompt":"Reject incoming Redis database traffic using TCP destination port 6379","reference_rule":"iptables -A INPUT -p TCP --dport 6379 -j REJECT"}
+{"test_case_id":"service-port-040","category":"service_port","prompt":"Reject incoming MQTT traffic using TCP destination port 1883","reference_rule":"iptables -A INPUT -p TCP --dport 1883 -j REJECT"}
